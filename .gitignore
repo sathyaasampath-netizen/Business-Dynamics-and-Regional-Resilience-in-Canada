@@ -228,3 +228,6 @@ data/processed/
 
 # Jupyter notebook checkpoints
 .ipynb_checkpoints/
+
+# Ignore local VS Code settings
+.vscode/
