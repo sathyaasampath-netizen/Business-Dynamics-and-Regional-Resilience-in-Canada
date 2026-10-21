@@ -1,92 +1,78 @@
-# Data Quality Report
+# Data Dictionary
 
 ## 1. Purpose
 
-This report documents the initial quality checks performed on the Statistics Canada business openings and closures dataset for the DAMO 699 capstone project.
+This data dictionary describes the 16 columns in the Statistics Canada business openings and closures dataset used for the DAMO 699 capstone project, *Business Dynamics and Regional Resilience in Canada*.
+
+**Data source:** Statistics Canada, Table 33-10-0270-01.
 
 ## 2. Dataset Overview
 
-- **Rows:** 1,726,656
-- **Columns:** 16
-- **Earliest reference date:** January 2015
-- **Latest reference date:** June 2026
-- **Unique geographic categories:** 49
-- **Unique industry categories:** 32
-- **Business-dynamics measures:** 8
-- **Exact duplicate rows:** 0
+- Total records: 1,726,656
+- Total columns: 16
+- Reference period: January 2015 to June 2026
+- Geographic categories: 49
+- Industry categories: 32
+- Business-dynamics measures: 8
 
-## 3. Missing-Value Findings
+## 3. Column Definitions
 
-The `VALUE` column contains:
+| Column | Description |
+|---|---|
+| `REF_DATE` | Reference month of the observation. |
+| `GEO` | Geographic area associated with the observation, such as Canada, a province, territory, or census metropolitan area. |
+| `DGUID` | Standard geographic identifier used by Statistics Canada. |
+| `Industry` | Industry category associated with the observation. |
+| `Business dynamics measure` | Type of business activity measured, such as openings, closures, or active businesses. |
+| `UOM` | Unit of measurement used for the observation. |
+| `UOM_ID` | Statistics Canada identifier for the unit of measurement. |
+| `SCALAR_FACTOR` | Scaling factor associated with the reported values. |
+| `SCALAR_ID` | Identifier for the scaling factor. |
+| `VECTOR` | Statistics Canada identifier for the statistical time series. |
+| `COORDINATE` | Coordinate identifying a particular combination of table dimensions. |
+| `VALUE` | Published numerical estimate for the observation; may be missing or unavailable. |
+| `STATUS` | Observation-status or data-quality symbol indicating conditions affecting the published estimate. |
+| `SYMBOL` | Additional symbol field, if populated. |
+| `TERMINATED` | Indicates whether a statistical series has been terminated, where applicable. |
+| `DECIMALS` | Number of decimal places associated with the published observation. |
 
-- Missing values: 1,494,597 (86.56%)
-- Numeric values: 232,059
-- Nonblank, nonnumeric values: 0
+## 4. Missing Values and Status Codes
 
-The `STATUS` column contains 227,042 blank entries. The `SYMBOL` and `TERMINATED` columns are entirely missing in the downloaded file.
+The dataset contains missing numerical observations in the `VALUE` column. These must not automatically be interpreted as zero.
 
-These findings describe the downloaded file; they do not establish that every missing estimate is an error.
+Relevant Statistics Canada symbols include:
 
-### Missing values and symbols
-
-The Statistics Canada table's symbol legend defines `..` as “not available for a specific reference period.” Therefore, records with unavailable estimates must not automatically be interpreted as zero. The data-cleaning process preserves missing values and status information until the relevant definitions have been verified. The meanings of other status codes, including `x` and `E`, require confirmation from the official metadata before further analytical decisions are made.
-
-## 4. Date and Duplicate Checks
-
-All reference dates were successfully parsed, with no invalid dates reported. The data covers January 2015 through June 2026.
-
-No exact duplicate rows were detected. The initial check also found no duplicate combinations of reference date, geography, industry, and business-dynamics measure.
-
-## 5. Status-by-Measure Analysis
-
-The script `src/status_by_measure.py` generated `data/processed/status_by_business_measure.csv`. This report summarizes record counts, missing values, and numeric values for each business-dynamics measure and status category.
-
-The report shows that missing-value patterns differ by measure. In particular, many records marked `x` have missing estimates, while records marked `E` have numeric estimates. Records marked `..` appear for exits and temporary closures in the current report.
-
-The official definitions and implications of these status codes must be verified against Statistics Canada's metadata before final analysis decisions are made.
-
-## 6. Data-Handling Decisions
-
-- The original CSV was not modified.
-- Missing values were not replaced with zero.
-- No rows were deleted during the initial quality checks.
-- Diagnostic reports were saved separately in `data/processed/`.
-- Raw and generated data files are excluded from Git version control.
-
-## 7. Limitations and Follow-up Checks
-
-The high proportion of missing values requires further investigation. Before analysis, the team should examine missingness by reference month, geography, industry, and measure; verify status definitions and units; and check whether the chosen measures have sufficient observations for the intended comparisons.
-
-Rates should only be calculated after confirming the validity of their numerator and denominator. National, provincial, and metropolitan categories must not be combined in ways that double-count business activity.
-
-### Official Statistics Canada status symbols
-
-The official metadata for Table 33-10-0270-01 defines the following symbols:
-
-- `x`: Suppressed to meet the confidentiality requirements of the Statistics Act.
+- `x`: Suppressed to meet confidentiality requirements.
 - `E`: Use with caution.
 - `..`: Not available for a specific reference period.
 - `F`: Too unreliable to be published.
-- `A`, `B`, `C`, and `D`: Data-quality ratings ranging from excellent to acceptable.
 
-Missing or suppressed estimates must not automatically be replaced with zero. The cleaning process retains the `STATUS` information so that analysts can distinguish unavailable or suppressed observations from published numerical estimates.
+The cleaning process preserves missing values and status information.
 
-The metadata also explains that exits are not published for the most recent six months because determining exits can require up to 24 months of data. The definition of temporary closures is the difference between closures and exits.
+## 5. Data Preparation Notes
 
-**Source:** Statistics Canada, Table 33-10-0270-01, *Experimental estimates for business openings and closures for Canada, provinces and territories, census metropolitan areas, seasonally adjusted*, and its associated metadata file.
+- Original downloaded data are preserved without modification.
+- Missing numerical observations are not replaced with zero.
+- The initial cleaning process retains all records.
+- Geographic and industry categories must be checked for overlap before aggregation.
+- Only sufficiently complete and comparable series should be selected for statistical analysis and forecasting.
 
-## 8. Reproducibility
+## 6. Reproducibility
 
-Run the initial data-quality checks from the project root:
+The source dataset is stored locally at `data/raw/33100270.csv`.
+
+Run the cleaning script from the project root:
 
 ```powershell
 py src/data_cleaning.py
 ```
 
-Run the status-by-measure summary:
+The generated cleaned dataset is saved as:
 
-```powershell
-py src/status_by_measure.py
-```
+`data/processed/business_dynamics_cleaned.csv`
 
-The reports are written to `data/processed/`.
+## 7. Reference
+
+Statistics Canada. Table 33-10-0270-01. *Experimental estimates for business openings and closures for Canada, provinces and territories, census metropolitan areas, seasonally adjusted.*
+
+Column descriptions should be checked against the official table metadata before final submission.
