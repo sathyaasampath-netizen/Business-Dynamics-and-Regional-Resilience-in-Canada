@@ -218,9 +218,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
 # DAMO 699 - Local datasets
 /data/raw/
 /data/processed/
 
 # Jupyter temporary files
 .ipynb_checkpoints/
+
+# Python virtual environment
+.venv/
+
+# Ignore local VS Code settings
+.vscode/
+
