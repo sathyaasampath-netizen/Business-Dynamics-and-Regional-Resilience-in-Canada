@@ -1,0 +1,4 @@
+forecast_month,horizon_months,model,forecast_active_businesses
+2026-07-01,1,SARIMA,941063.2035120932
+2026-09-01,3,SARIMA,943030.5794191321
+2026-12-01,6,SARIMA,942751.5260458214
