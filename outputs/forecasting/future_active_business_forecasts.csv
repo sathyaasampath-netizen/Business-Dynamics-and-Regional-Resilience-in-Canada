@@ -1,4 +1,4 @@
-forecast_month,horizon_months,model,forecast_active_businesses
-2026-07-01,1,SARIMA,941063.2035120932
-2026-09-01,3,SARIMA,943030.5794191321
-2026-12-01,6,SARIMA,942751.5260458214
+forecast_month,horizon_months,model,forecast_active_businesses,lower_95,upper_95,interval_method,training_data_through
+2026-07-01,1,ETS,939835.9227013242,903148.5863891469,963838.3389612087,Empirical 95% error-based interval,2026-06-01
+2026-09-01,3,SARIMA,943030.5794191321,896644.2093762152,985046.9630917008,Empirical 95% error-based interval,2026-06-01
+2026-12-01,6,SARIMA,942751.5260458214,914751.0776088715,1059450.7856932248,Empirical 95% error-based interval,2026-06-01
